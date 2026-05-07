@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeRank AI | Precision Candidate Ranking</title>
+    <meta name="description" content="AI-powered resume ranking and ATS optimization. Rank candidates with BERT and SpaCy in seconds.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <nav>
+        <div class="container flex align-center justify-between">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12L2.1 12.45"/><path d="M16 2A10 10 0 0 1 22 10"/><path d="M2 12c0-4.4 2.8-8.2 6.7-9.5"/></svg>
+                </div>
+                <span>ResumeRank <span class="gradient-text">AI</span></span>
+            </a>
+            <div class="flex align-center gap-8">
+                <div class="flex gap-8 nav-links" style="margin-right: 20px;">
+                    <a href="#features" class="nav-item" style="padding: 0">Features</a>
+                    <a href="#how-it-works" class="nav-item" style="padding: 0">How it Works</a>
+                    <a href="#pricing" class="nav-item" style="padding: 0">Pricing</a>
+                </div>
+                <a href="login.html" class="btn btn-outline">Sign In</a>
+                <a href="signup.html" class="btn btn-primary">Get Started Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero-badge animate-fade-up">
+                <div class="glow-point"></div>
+                Next-Gen NLP Processing Now Active
+            </div>
+            <h1 class="animate-fade-up" style="animation-delay: 0.1s;">
+                Rank Resumes with <span class="gradient-text">Human-Level</span> Intelligence
+            </h1>
+            <p class="animate-fade-up" style="animation-delay: 0.2s;">
+                Stop manually sorting through piles of applications. Our BERT-powered engine analyzes skills, experience, and intent to find your perfect match in seconds.
+            </p>
+            <div class="flex align-center justify-center gap-4 animate-fade-up" style="animation-delay: 0.3s;">
+                <a href="dashboard.html" class="btn btn-primary">
+                    Start Ranking Now
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="#" class="btn btn-outline">View Demo</a>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="glass animate-fade-up" style="margin-top: 80px; padding: 20px; animation-delay: 0.4s;">
+                <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2426&ixlib=rb-4.0.3" alt="Dashboard Preview" style="width: 100%; display: block; opacity: 0.8;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features container">
+            <div class="section-title">
+                <h2>Engineered for <span class="gradient-text">Hiring Excellence</span></h2>
+                <p style="color: var(--text-muted);">Built with the latest in Machine Learning and Natural Language Processing.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="glass feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>Semantic Scoring</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 12px;">Goes beyond keywords. We understand context, project depth, and industry relevance using BERT embeddings.</p>
+                </div>
+                <div class="glass feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <h3>Multi-Format Parsing</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 12px;">Extract names, skills, and experience from PDF, DOCX, and Text files with 99.9% accuracy.</p>
+                </div>
+                <div class="glass feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h3>Visual Analytics</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 12px;">Compare candidates using interactive radar charts and heatmaps of skill distributions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="container" style="padding-bottom: 50px;">
+            <div class="glass" style="padding: 80px; text-align: center; background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(168,85,247,0.05));">
+                <h2 style="font-size: 3rem; margin-bottom: 24px;">Ready to find your <span class="gradient-text">unicorn?</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Join over 500+ talent acquisition teams using ResumeRank AI to hire smarter.
+                </p>
+                <a href="signup.html" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">Get Started for Free</a>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="container" style="padding-bottom: 100px;">
+            <div class="section-title">
+                <h2>Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+                <p style="color: var(--text-muted);">Choose the plan that fits your recruitment volume.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="glass feature-card">
+                    <div style="font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 8px;">FREE</div>
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">$0<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></div>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.95rem; line-height: 2;">
+                        <li>✓ 5 Resume Analyses</li>
+                        <li>✓ Basic PDF Export</li>
+                        <li>✓ Semantic Scoring</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-outline" style="width: 100%; margin-top: 30px;">Choose Free</a>
+                </div>
+                <div class="glass feature-card" style="border-color: var(--primary);">
+                    <div style="font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 8px;">PRO</div>
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">$49<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></div>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.95rem; line-height: 2;">
+                        <li>✓ Unlimited Analyses</li>
+                        <li>✓ Bulk CSV Upload</li>
+                        <li>✓ AI Feedback Engine</li>
+                        <li>✓ Advanced PDF Reports</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-primary" style="width: 100%; margin-top: 30px;">Get Pro</a>
+                </div>
+                <div class="glass feature-card">
+                    <div style="font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 8px;">ENTERPRISE</div>
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">Custom</div>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.95rem; line-height: 2;">
+                        <li>✓ Custom API Access</li>
+                        <li>✓ Dedicated Support</li>
+                        <li>✓ White-label Reports</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; margin-top: 30px;">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="border-top: 1px solid var(--border); padding: 60px 0;">
+        <div class="container flex justify-between align-center">
+            <div class="logo">
+                <div class="logo-icon" style="width: 32px; height: 32px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12L2.1 12.45"/><path d="M16 2A10 10 0 0 1 22 10"/><path d="M2 12c0-4.4 2.8-8.2 6.7-9.5"/></svg>
+                </div>
+                <span style="font-size: 1.2rem;">ResumeRank</span>
+            </div>
+            <div style="color: var(--text-muted); font-size: 0.9rem;">
+                © 2024 ResumeRank AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

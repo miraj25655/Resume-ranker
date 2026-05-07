@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ResumeRank AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Local Dashboard Overrides */
+        body { overflow: hidden; }
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: 100vh;
+        }
+        .main-scroll {
+            overflow-y: auto;
+            padding: 40px;
+        }
+        .skill-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" style="width: 32px; height: 32px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12L2.1 12.45"/><path d="M16 2A10 10 0 0 1 22 10"/><path d="M2 12c0-4.4 2.8-8.2 6.7-9.5"/></svg>
+                </div>
+                <span style="font-size: 1.2rem;">ResumeRank</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-tab="candidates">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Candidates
+                </a>
+                <a href="#" class="nav-item" data-tab="feedback">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    AI Feedback
+                </a>
+                <a href="#" class="nav-item" data-tab="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1-2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div style="margin-top: auto; padding-top: 40px;">
+                <div class="glass" style="padding: 16px; font-size: 0.8rem;">
+                    <p style="color: var(--text-muted);">Account Status:</p>
+                    <p style="font-weight: 700; margin-top: 4px;">Free Plan</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-scroll">
+            <header class="flex justify-between align-center" style="margin-bottom: 40px;">
+                <div>
+                    <h1 style="font-size: 2rem;">Candidate Analysis</h1>
+                    <p style="color: var(--text-muted);">Upload resumes to start the AI ranking process.</p>
+                </div>
+                <div class="flex gap-4">
+                    <button class="btn btn-outline" id="export-btn">Export PDF</button>
+                    <button class="btn btn-primary" id="analyze-btn">Run AI Analysis</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard-content" class="tab-content">
+                <!-- JD Input Area -->
+                <div class="glass" style="padding: 24px; margin-bottom: 40px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 12px;">Job Description (Required for AI Analysis)</label>
+                    <textarea id="jd-input" class="glass" style="width: 100%; height: 120px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; color: white; padding: 12px; outline: none; font-family: inherit; resize: vertical;" placeholder="Paste the job description here..."></textarea>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-zone" id="drop-zone">
+                    <div class="feature-icon" style="margin: 0 auto 20px;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 8px;">Drop resumes here</h3>
+                    <p style="color: var(--text-muted);">or click to browse files (PDF, DOCX, CSV)</p>
+                    <input type="file" id="file-input" multiple style="display: none;">
+                </div>
+
+                <!-- Analysis Results -->
+                <section style="margin-top: 60px;">
+                    <div class="flex justify-between align-center" style="margin-bottom: 24px;">
+                        <h2 style="font-size: 1.5rem;">Top Rankings</h2>
+                        <select class="glass" style="padding: 8px 12px; font-size: 0.9rem; color: var(--text-muted); outline: none;">
+                            <option>Sort by Score</option>
+                            <option>Sort by Experience</option>
+                        </select>
+                    </div>
+
+                    <div class="candidate-list" id="candidate-list">
+                        <div class="glass" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                            No analysis results yet. Upload resumes to see rankings.
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Candidates Tab -->
+            <div id="candidates-content" class="tab-content" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Database Candidates</h2>
+                <div class="glass" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    The candidate database is currently being indexed. All analyzed resumes will appear here.
+                </div>
+            </div>
+
+            <!-- Feedback Tab -->
+            <div id="feedback-content" class="tab-content" style="display: none;">
+                <h2 style="margin-bottom: 20px;">AI Feedback Engine</h2>
+                <div class="glass" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    Select a candidate from the dashboard to see detailed AI feedback and improvement suggestions.
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-content" class="tab-content" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Account Settings</h2>
+                <div class="glass" style="padding: 30px; max-width: 600px;">
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Full Name</label>
+                        <input type="text" class="glass" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; color: white;" value="Hiring Manager">
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Notification Email</label>
+                        <input type="email" class="glass" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; color: white;" value="manager@company.com">
+                    </div>
+                    <button class="btn btn-primary">Save Changes</button>
+                    <button class="btn btn-outline" style="margin-left: 10px;" onclick="localStorage.clear(); window.location.href='index.html';">Sign Out</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

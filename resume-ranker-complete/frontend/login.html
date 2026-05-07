@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | ResumeRank AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+        }
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+        .auth-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: -16px;
+            margin-bottom: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="auth-container">
+        <div class="glass auth-card">
+            <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 40px;">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12L2.1 12.45"/><path d="M16 2A10 10 0 0 1 22 10"/><path d="M2 12c0-4.4 2.8-8.2 6.7-9.5"/></svg>
+                </div>
+                <span>ResumeRank <span class="gradient-text">AI</span></span>
+            </a>
+
+            <h1 style="font-size: 1.5rem; text-align: center; margin-bottom: 8px;">Welcome Back</h1>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 32px;">Enter your credentials to access your dashboard</p>
+
+            <form id="login-form">
+                <div id="error-message" class="auth-error">Invalid email or password</div>
+                
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@company.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Sign In</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 32px; color: var(--text-muted); font-size: 0.9rem;">
+                Don't have an account? <a href="signup.html" style="color: var(--primary); font-weight: 600;">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Inline handle for login since it's simple
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('error-message');
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorEl.innerText = data.error || 'Login failed';
+                    errorEl.style.display = 'block';
+                }
+            } catch (err) {
+                errorEl.innerText = 'Server unreachable. Is the backend running?';
+                errorEl.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
